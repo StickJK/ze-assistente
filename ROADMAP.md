@@ -322,3 +322,7 @@ O modelo interpreta e gera respostas; a aplicação controla a memória, recuper
 ## Registro de desenvolvimento — v0.3.0 (etapa 1)
 
 Implementação inicial: memória explícita local com controles, personalidade, tamanho das respostas, instruções personalizadas, seleção de contexto, raciocínio automático experimental e ajustes de interface. Testes unitários incluídos na CI; auditoria de dependências registrada no log. Itens permanecem pendentes até validação da compilação e dos testes no Windows. Recuperação automática de conversas antigas e Markdown avançado ficam para etapas seguintes.
+
+## Registro de desenvolvimento — v0.3.1 (Multiplatform Update)
+
+Antecipação parcial da v1.4: build DMG arm64 e x64, ícone macOS, busca local do Ollama, verificação de releases e abertura do download. Instalação e substituição manual no Mac; atualização automática nativa depende de assinatura Apple apropriada. DMGs de teste não notarizados, execução em ambiente corporativo sujeita à autorização. Compilação e testes de uso pendentes. Sem sincronização entre dispositivos. A Intelligence Update permanece em validação.

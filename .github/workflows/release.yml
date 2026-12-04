@@ -1,4 +1,4 @@
-name: Publicar Ze Windows
+name: Publicar Ze Windows e macOS
 on:
   workflow_dispatch:
   push:
@@ -7,10 +7,54 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ze-windows-release
+  group: ze-desktop-release
   cancel-in-progress: false
 jobs:
+  mac-build:
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar e testar
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run check
+      - name: Gerar DMG e validar assinatura local
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          npm run dist:mac -- --$ARCH
+          version="$(node -p "require('./package.json').version")"
+          test -s "dist/Ze-Mac-$version-$ARCH.dmg"
+          app="$(find dist -maxdepth 2 -type d -name '*.app' -print -quit)"
+          test -n "$app"
+          codesign --verify --deep --strict "$app"
+          hdiutil verify "dist/Ze-Mac-$version-$ARCH.dmg"
+          executable="$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$app/Contents/Info.plist")"
+          test "$(lipo -archs "$app/Contents/MacOS/$executable")" = "$(if [ "$ARCH" = x64 ]; then echo x86_64; else echo arm64; fi)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ze-mac-${{ matrix.arch }}
+          path: dist/Ze-Mac-*-${{ matrix.arch }}.dmg
+          if-no-files-found: error
+          retention-days: 3
   release:
+    needs: mac-build
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -75,6 +119,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run release:win
+      - uses: actions/download-artifact@v4
+        if: steps.version.outputs.skip != 'true'
+        with:
+          pattern: ze-mac-*
+          merge-multiple: true
+          path: dist
       - name: Conferir e enviar arquivos completos
         if: steps.version.outputs.skip != 'true'
         shell: pwsh
@@ -83,7 +133,7 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           $version = $env:TAG.Substring(1)
-          $names = @("Ze-Setup-$version.exe", "Ze-Setup-$version.exe.blockmap", "latest.yml")
+          $names = @("Ze-Setup-$version.exe", "Ze-Setup-$version.exe.blockmap", "latest.yml", "Ze-Mac-$version-arm64.dmg", "Ze-Mac-$version-x64.dmg")
           $paths = @($names | ForEach-Object { Join-Path 'dist' $_ })
           foreach ($file in $paths) {
             if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Arquivo local ausente: $file" }

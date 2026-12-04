@@ -1,7 +1,7 @@
 {
   "name": "ze-assistente",
   "productName": "Zé",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Zé - assistente pessoal local",
   "author": "Projeto Zé",
   "private": true,
@@ -10,7 +10,8 @@
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64 --publish never",
     "release:win": "electron-builder --win nsis --x64 --publish always",
-    "check": "node --check main.js && node --check preload.js && node --check updater.js && node --check server.js && node --check engine.js && node --check public/app.js && node --check public/intelligence.js && node --test tests/intelligence.test.js"
+    "check": "node --check main.js && node --check preload.js && node --check updater.js && node --check server.js && node --check engine.js && node --check public/app.js && node --check public/intelligence.js && node --test tests/intelligence.test.js",
+    "dist:mac": "bash scripts/mac-icon.sh && electron-builder --mac dmg --publish never"
   },
   "devDependencies": {
     "electron": "45.6.1",
@@ -63,7 +64,23 @@
         "private": false,
         "releaseType": "draft"
       }
-    ]
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "Ze-Mac-${version}-${arch}.${ext}",
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": true,
+      "entitlements": "scripts/entitlements.mac.plist",
+      "entitlementsInherit": "scripts/entitlements.mac.plist",
+      "notarize": false
+    },
+    "dmg": {
+      "sign": false
+    }
   },
   "repository": {
     "type": "git",

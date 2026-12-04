@@ -1,10 +1,11 @@
-# Zé v0.3.0 — Intelligence Update (etapa 1)
+# Zé v0.3.1 — Multiplatform Update
 
-- Memória local persistente: diga “Lembre que ...” ou cadastre em Configurações. Consulte, edite, exclua ou desative memórias.
-- Personalidade: estilo natural, profissional ou direto; comprimento das respostas e instruções personalizadas.
-- Raciocínio automático experimental, opcional; modos manuais preservados.
-- Seleção de até seis memórias por mensagem e orçamento de caracteres para o histórico.
-- Ajuste da tela inicial em janelas menores e restrição adicional de origem no servidor local.
-- Mantém a chave de armazenamento, a identidade roxa, o modelo e o atualizador da versão anterior.
+- Instaladores DMG de teste para Apple Silicon (arm64) e Mac Intel (x64), além do instalador Windows.
+- Ícone do Zé no Finder e Dock; ajustes da bandeja no macOS.
+- Busca do Ollama nos caminhos comuns do macOS.
+- Verificação de releases no Mac pelo aplicativo instalado, com abertura da página oficial para baixar a próxima versão. A substituição do aplicativo continua manual.
+- Atualizador Windows e recursos de inteligência da v0.3.0 mantidos.
 
-Limitações: memória explícita, sem recuperação automática de conversas antigas; excluir uma memória não apaga o texto do histórico. Raciocínio automático usa regras simples. A auditoria de dependências é diagnóstica; correções de vulnerabilidades e Markdown avançado permanecem pendentes. Validação no Windows necessária.
+Os DMGs têm assinatura ad-hoc de teste, sem Developer ID e sem notarização Apple; Gatekeeper ou políticas corporativas podem impedir a execução. Não desative proteções do computador. Se necessário, solicite autorização ao administrador de TI. A instalação automática nativa do macOS depende de assinatura apropriada e validação futura.
+
+Os dados permanecem locais. O identificador do app, a origem local e a chave de histórico são mantidos; a migração do modo de desenvolvimento para o app empacotado deve ser verificada no Mac. Não há sincronização entre dispositivos. Testes de uso no Mac e regressão no Windows pendentes.
