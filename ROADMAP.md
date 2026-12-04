@@ -326,3 +326,7 @@ Implementação inicial: memória explícita local com controles, personalidade,
 ## Registro de desenvolvimento — v0.3.1 (Multiplatform Update)
 
 Antecipação parcial da v1.4: build DMG arm64 e x64, ícone macOS, busca local do Ollama, verificação de releases e abertura do download. Instalação e substituição manual no Mac; atualização automática nativa depende de assinatura Apple apropriada. DMGs de teste não notarizados, execução em ambiente corporativo sujeita à autorização. Compilação e testes de uso pendentes. Sem sincronização entre dispositivos. A Intelligence Update permanece em validação.
+
+## v0.3.2 — macOS Startup Fix
+
+Correção experimental de inicialização: nome técnico ASCII no pacote macOS, validação do DMG montado e teste de inicialização quando o runner for nativo. Relato ARM64/macOS 26.3.1 com SIGTRAP; causa ainda não confirmada. Validação de execução em Apple Silicon pendente.

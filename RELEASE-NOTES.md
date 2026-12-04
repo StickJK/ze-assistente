@@ -1,11 +1,7 @@
-# Zé v0.3.1 — Multiplatform Update
+# Zé v0.3.2 — macOS Startup Fix
 
-- Instaladores DMG de teste para Apple Silicon (arm64) e Mac Intel (x64), além do instalador Windows.
-- Ícone do Zé no Finder e Dock; ajustes da bandeja no macOS.
-- Busca do Ollama nos caminhos comuns do macOS.
-- Verificação de releases no Mac pelo aplicativo instalado, com abertura da página oficial para baixar a próxima versão. A substituição do aplicativo continua manual.
-- Atualizador Windows e recursos de inteligência da v0.3.0 mantidos.
+- Nome técnico do pacote macOS sem acento (Ze.app e executável Ze), para evitar divergências de nomes de arquivos e auxiliares no Electron. A marca Zé continua na interface.
+- Verificação da assinatura e arquitetura dentro do DMG montado e teste de inicialização em CI quando a arquitetura do runner for compatível.
+- Mantém identificador br.ze.assistente, versão Windows, modelo e armazenamento lógico do histórico.
 
-Os DMGs têm assinatura ad-hoc de teste, sem Developer ID e sem notarização Apple; Gatekeeper ou políticas corporativas podem impedir a execução. Não desative proteções do computador. Se necessário, solicite autorização ao administrador de TI. A instalação automática nativa do macOS depende de assinatura apropriada e validação futura.
-
-Os dados permanecem locais. O identificador do app, a origem local e a chave de histórico são mantidos; a migração do modo de desenvolvimento para o app empacotado deve ser verificada no Mac. Não há sincronização entre dispositivos. Testes de uso no Mac e regressão no Windows pendentes.
+Correção experimental para o encerramento imediato reportado no Mac ARM64 com macOS 26.3.1. A causa exata não foi confirmada; o teste nativo em Apple Silicon permanece necessário. Sem notarização Apple; políticas corporativas continuam aplicáveis. Não excluir dados de suporte ao substituir o aplicativo anterior.
