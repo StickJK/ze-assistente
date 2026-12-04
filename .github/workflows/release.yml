@@ -60,5 +60,5 @@ jobs:
           foreach ($file in @("Ze-Setup-$version.exe", "Ze-Setup-$version.exe.blockmap", "latest.yml")) {
             if ($names -notcontains $file) { throw "Arquivo ausente: $file" }
           }
-          gh release edit $env:TAG --draft=false --latest
+          gh release edit $env:TAG --draft=false --latest --notes-file RELEASE-NOTES.md
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
