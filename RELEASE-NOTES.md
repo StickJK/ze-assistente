@@ -1,9 +1,7 @@
-# Zé v0.2.2 — Update System
+# Zé v0.2.3 — Teste de atualização
 
-- Verificação de novas versões ao iniciar e a cada hora.
-- Aviso no aplicativo, consulta manual e notas da atualização.
-- Download mediante autorização, com progresso informado pelo motor de atualização.
-- Instalação após confirmação e reinício.
-- Mantém a identidade visual roxa, o histórico local, as configurações e o Ollama já instalado.
+- Atualização de teste para validar a distribuição pelo GitHub Releases, download, progresso e reinício pelo próprio Zé.
+- Identificação da versão atualizada para 0.2.3.
+- Mantém a interface roxa, as conversas locais, as configurações e o modelo Qwen 3.5 4B já instalado.
 
-Primeira versão com atualização integrada. Instalação inicial manual; validação de ponta a ponta no Windows necessária.
+Nenhuma nova funcionalidade de IA nesta versão. O teste de ponta a ponta deve ser realizado a partir da v0.2.2 instalada no Windows.

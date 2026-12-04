@@ -1,7 +1,7 @@
 {
   "name": "ze-assistente",
   "productName": "Zé",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Zé - assistente pessoal local",
   "author": "Projeto Zé",
   "private": true,
