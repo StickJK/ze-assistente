@@ -41,7 +41,7 @@ jobs:
           npm run dist:mac -- --$ARCH
           version="$(node -p "require('./package.json').version")"
           test -s "dist/Ze-Mac-$version-$ARCH.dmg"
-          app="$(find dist -maxdepth 2 -type d -name '*.app' -print -quit)"
+          app="$(find "dist/mac-build-$ARCH" -maxdepth 2 -type d -name '*.app' -print -quit)"
           test -n "$app"
           codesign --verify --deep --strict "$app"
           hdiutil verify "dist/Ze-Mac-$version-$ARCH.dmg"

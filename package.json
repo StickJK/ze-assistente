@@ -11,7 +11,7 @@
     "dist": "electron-builder --win nsis --x64 --publish never",
     "release:win": "electron-builder --win nsis --x64 --publish always",
     "check": "node --check main.js && node --check preload.js && node --check updater.js && node --check server.js && node --check engine.js && node --check public/app.js && node --check public/intelligence.js && node --test tests/intelligence.test.js",
-    "dist:mac": "bash scripts/mac-icon.sh && electron-builder --mac dmg --publish never"
+    "dist:mac": "bash scripts/build-mac.sh"
   },
   "devDependencies": {
     "electron": "45.6.1",
@@ -67,7 +67,7 @@
     ],
     "mac": {
       "target": [
-        "dmg"
+        "dir"
       ],
       "artifactName": "Ze-Mac-${version}-${arch}.${ext}",
       "icon": "assets/icon.icns",
@@ -77,9 +77,6 @@
       "entitlements": "scripts/entitlements.mac.plist",
       "entitlementsInherit": "scripts/entitlements.mac.plist",
       "notarize": false
-    },
-    "dmg": {
-      "sign": false
     }
   },
   "repository": {
