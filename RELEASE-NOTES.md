@@ -1,7 +1,10 @@
-# Zé v0.3.2 — macOS Startup Fix
+# Zé v0.3.3 — Memory Recall Update
 
-- Nome técnico do pacote macOS sem acento (Ze.app e executável Ze), para evitar divergências de nomes de arquivos e auxiliares no Electron. A marca Zé continua na interface.
-- Verificação da assinatura e arquitetura dentro do DMG montado e teste de inicialização em CI quando a arquitetura do runner for compatível.
-- Mantém identificador br.ze.assistente, versão Windows, modelo e armazenamento lógico do histórico.
+- Reconhece pedidos naturais como “decore”, “guarde”, “anote” e “não esqueça”, além dos comandos existentes. Uma confirmação de armazenamento depende do salvamento local.
+- Busca seletiva de trechos relevantes nas outras conversas já existentes, sem precisar recadastrar informações antigas.
+- Contexto recuperado com identificação de usuário/assistente; prioriza mensagens do usuário, com até quatro trechos de 380 caracteres.
+- Opção de desativar separadamente a consulta ao histórico nas configurações. Desativar memória desativa também a recuperação entre conversas.
+- Instruções de personalidade revisadas para respostas mais naturais, com menos cumprimentos exagerados e repetição.
+- Testes automatizados de reconhecimento, busca, exclusão, privacidade e limites.
 
-Correção experimental para o encerramento imediato reportado no Mac ARM64 com macOS 26.3.1. A causa exata não foi confirmada; o teste nativo em Apple Silicon permanece necessário. Sem notarização Apple; políticas corporativas continuam aplicáveis. Não excluir dados de suporte ao substituir o aplicativo anterior.
+A busca é lexical e limitada, não semântica: pode não encontrar informações com palavras muito diferentes. Excluir uma memória não exclui o texto correspondente de outras conversas. O mecanismo funciona localmente e não envia o histórico à internet. Sem aprendizado autônomo ou sincronização. A compatibilidade de abertura da v0.3.2 foi confirmada pelo usuário no Mac ARM64; a nova recuperação ainda precisa de teste real no Ollama e no Windows.

@@ -330,3 +330,7 @@ Antecipação parcial da v1.4: build DMG arm64 e x64, ícone macOS, busca local 
 ## v0.3.2 — macOS Startup Fix
 
 Correção experimental de inicialização: nome técnico ASCII no pacote macOS, validação do DMG montado e teste de inicialização quando o runner for nativo. Relato ARM64/macOS 26.3.1 com SIGTRAP; causa ainda não confirmada. Validação de execução em Apple Silicon pendente.
+
+## v0.3.3 — Memory Recall Update
+
+O usuário confirmou a abertura da v0.3.2 no Mac ARM64. O teste de recuperar um número de outra conversa falhou: o comando “decore” não era reconhecido e não havia busca entre chats. Nesta revisão, ampliar pedidos explícitos, implementar busca lexical limitada em conversas locais, adicionar controle separado de histórico e testes de regressão. Recuperação semântica, aprendizado autônomo, auditoria/correção de dependências e validação prática ainda pendentes.
