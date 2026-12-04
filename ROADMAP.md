@@ -318,3 +318,7 @@ O modelo interpreta e gera respostas; a aplicação controla a memória, recuper
 - [ ] Limitações e pendências documentadas.
 
 **Próxima etapa:** v0.3 — Intelligence Update, começando por auditoria de segurança, memória persistente, personalidade, formatação básica e configurações. A ordem das entregas internas pode ser ajustada; nenhuma funcionalidade futura está marcada como implementada.
+
+## Registro de desenvolvimento — v0.3.0 (etapa 1)
+
+Implementação inicial: memória explícita local com controles, personalidade, tamanho das respostas, instruções personalizadas, seleção de contexto, raciocínio automático experimental e ajustes de interface. Testes unitários incluídos na CI; auditoria de dependências registrada no log. Itens permanecem pendentes até validação da compilação e dos testes no Windows. Recuperação automática de conversas antigas e Markdown avançado ficam para etapas seguintes.

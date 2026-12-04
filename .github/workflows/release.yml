@@ -43,6 +43,15 @@ jobs:
           if (Test-Path package-lock.json) { npm ci } else { npm install }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run check
+      - name: Auditoria de dependencias (diagnostico)
+        if: steps.version.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          npm audit --omit=dev --json
+          Write-Host "Codigo da auditoria de producao: $LASTEXITCODE"
+          npm audit --json
+          Write-Host "Codigo da auditoria completa: $LASTEXITCODE"
+          exit 0
       - name: Preparar uma unica release em rascunho
         if: steps.version.outputs.skip != 'true'
         shell: pwsh
