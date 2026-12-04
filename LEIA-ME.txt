@@ -1,0 +1,3 @@
+Zé v0.2.2 - Update System
+
+Envie ao GitHub apenas os arquivos desta pasta (não a pasta externa, nem node_modules ou dist). O workflow já foi criado no repositório e roda ao receber package.json. Baixe o instalador oficial em Releases após o build concluir. Não desinstale a versão anterior; feche o aplicativo e instale por cima para preservar os dados. O Ollama e seu modelo permanecem locais. A nova versão verifica atualizações ao abrir e a cada hora, com instalação mediante confirmação. Build não assinado comercialmente; teste real no Windows pendente.

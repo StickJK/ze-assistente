@@ -1,0 +1,75 @@
+{
+  "name": "ze-assistente",
+  "productName": "Zé",
+  "version": "0.2.2",
+  "description": "Zé - assistente pessoal local",
+  "author": "Projeto Zé",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "release:win": "electron-builder --win nsis --x64 --publish always",
+    "check": "node --check main.js && node --check preload.js && node --check updater.js && node --check server.js && node --check engine.js && node --check public/app.js"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "br.ze.assistente",
+    "productName": "Zé",
+    "artifactName": "Ze-Setup-${version}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "engine.js",
+      "public/**/*",
+      "assets/**/*",
+      "package.json",
+      "updater.js",
+      "preload.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zé",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "StickJK",
+        "repo": "ze-assistente",
+        "private": false,
+        "releaseType": "draft"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StickJK/ze-assistente.git"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  }
+}
