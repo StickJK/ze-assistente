@@ -334,3 +334,33 @@ Correção experimental de inicialização: nome técnico ASCII no pacote macOS,
 ## v0.3.3 — Memory Recall Update
 
 O usuário confirmou a abertura da v0.3.2 no Mac ARM64. O teste de recuperar um número de outra conversa falhou: o comando “decore” não era reconhecido e não havia busca entre chats. Nesta revisão, ampliar pedidos explícitos, implementar busca lexical limitada em conversas locais, adicionar controle separado de histórico e testes de regressão. Recuperação semântica, aprendizado autônomo, auditoria/correção de dependências e validação prática ainda pendentes.
+
+
+## Integração estratégica — Zé Fitness / Evolve AI (proposta aprovada em 08/12/2026)
+
+Objetivo de longo prazo: permitir que o Zé seja o motor de inteligência artificial do Evolve AI e, após validação, substitua a dependência atual da API OpenAI (assistente Will). Manter a inferência local via Ollama, inicialmente Qwen 3.5 4B, sem custo por chamada. A aplicação Zé e o modelo de linguagem são componentes distintos: não é necessário treinar um modelo do zero. O custo de energia, hardware e eventual infraestrutura não é zero; priorizar soluções locais gratuitas e não contratar serviços sem autorização.
+
+### Sequência de entregas (prioridade estratégica, sem renumerar versões existentes)
+
+- [ ] **Zé Memory** — aprimorar memória persistente, recuperação seletiva entre conversas, preferências, isolamento por projeto e controles de edição/exclusão. Continuidade da v0.3.
+- [ ] **Zé Server** — serviço independente da janela Electron, API autenticada, endpoints de saúde, estado do modelo, limites, cancelamento, timeout e diagnóstico. Conexão remota privada pelo celular, inclusive fora de casa; avaliar Tailscale e seus termos/limites. Manter Ollama em interface local, sem exposição pública direta. Segredos fora do repositório e do cliente.
+- [ ] **Zé Tools** — chamadas estruturadas de ferramentas com esquemas e validação determinística, permissões mínimas, confirmação prévia de gravações, trilha de auditoria e proteção contra comandos maliciosos. Nenhuma ação executada somente com base em texto livre produzido pelo modelo.
+- [ ] **Zé Vision** — validar suporte multimodal real do modelo e do hardware; análise de rótulos, fotos de refeições e documentos. Avaliar qualidade, latência e RAM; não inventar nutrientes, medidas ou conclusões a partir de imagens.
+- [ ] **Zé Fitness** — perfil especializado separado para Evolve AI: criar/editar fichas, consultar histórico, sugerir carga com regras conservadoras, registrar hidratação/refeições, analisar desempenho, imagens de alimentos e, somente após testes, comparações corporais. Preferir cálculos determinísticos e dados registrados; mudanças de metas ou ficha dependem de confirmação. Nenhum diagnóstico médico ou estimativa corporal apresentada como medição real.
+- [ ] **Zé Ecosystem** — expandir a interface modular para Rabbit Financeiro, Rabbit Papelaria e outros sistemas autorizados.
+
+### Arquitetura e migração
+
+Evolve AI (Android) → conexão privada autenticada → API/orquestrador Zé → Ollama (motor intercambiável). Supabase permanece responsável pelos registros e sincronização do Evolve AI. Preferir o aplicativo/backend autorizado fornecer contexto mínimo e validar propostas; evitar acesso direto e irrestrito do modelo ao banco ou às credenciais. Separar dados fitness das conversas pessoais. Não enviar dados pessoais ou imagens a serviços externos sem autorização.
+
+O backend atual do Evolve AI usa OpenAI em /coach, /analyze e /body-progress. Planejar um adaptador de provedor com contratos existentes, autenticação e validações preservadas. Na transição, manter Will/OpenAI como opção e adicionar Zé experimental, sem fallback pago silencioso. O usuário poderá selecionar o provedor e comparar os mesmos casos de teste. Migrar primeiro funções textuais e ações estruturadas, depois recursos visuais que atingirem qualidade suficiente. A indisponibilidade do Zé não deve impedir uso convencional do Evolve AI, acesso a histórico ou sincronização.
+
+### Critérios de aceite antes da substituição
+
+- [ ] Validar português, contexto de conversas, precisão factual, criação/edição de fichas e ações de água/refeições, com testes de dados válidos, entradas adversariais e falhas.
+- [ ] Comparar qualidade, consistência de JSON, latência, consumo de RAM/CPU e robustez em relação ao fluxo atual no computador de referência (Ryzen 5 5600GT, 11,9 GB RAM, Qwen 3.5 4B). Qualidade visual não presumida.
+- [ ] Validar rede local e acesso remoto seguro, autenticação, revogação, isolamento entre projetos, timeout, desconexão e comportamento offline. Computador precisa estar ligado e disponível para inferência remota.
+- [ ] Preservar dados, login, biometria, backups, sincronização e recursos do Evolve AI. Mudanças autorizadas e reversíveis; nenhuma gravação automática sem confirmação.
+- [ ] Remover dependência da OpenAI somente após validação comparativa e autorização do usuário. Recursos visuais podem permanecer separados se o Zé não alcançar qualidade suficiente.
+
+A estratégia complementa as etapas existentes de inteligência, multimodal, ferramentas, Connect e Everywhere. Priorizar a infraestrutura necessária para o Evolve AI quando a memória estiver estável; as datas e a ordem exata das versões serão definidas durante o desenvolvimento. Nenhum recurso desta seção está implementado ou validado por este registro.
