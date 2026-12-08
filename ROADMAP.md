@@ -364,3 +364,7 @@ O backend atual do Evolve AI usa OpenAI em /coach, /analyze e /body-progress. Pl
 - [ ] Remover dependência da OpenAI somente após validação comparativa e autorização do usuário. Recursos visuais podem permanecer separados se o Zé não alcançar qualidade suficiente.
 
 A estratégia complementa as etapas existentes de inteligência, multimodal, ferramentas, Connect e Everywhere. Priorizar a infraestrutura necessária para o Evolve AI quando a memória estiver estável; as datas e a ordem exata das versões serão definidas durante o desenvolvimento. Nenhum recurso desta seção está implementado ou validado por este registro.
+
+## v0.3.4 — Context Intelligence
+
+O usuário relatou que a v0.3.3 passou no exemplo simples, mas não recuperou contexto de outras conversas de forma satisfatória. Esta revisão inclui busca híbrida lexical/conceitual com títulos e mensagens vizinhas, seleção assistida pelo Qwen local, fontes clicáveis e testes de regressão. A recuperação semântica vetorial integral não está implementada. Validação de ponta a ponta e auditoria de dependências continuam pendentes.
